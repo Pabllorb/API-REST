@@ -53,7 +53,7 @@ public class SecurityConfig {
                 
                 
                 .requestMatchers(HttpMethod.PATCH, "/api/consultas/*/status/*").hasRole("MEDICO")
-                .requestMatchers(HttpMethod.POST, "/api/consultas").hasRole("MEDICO")
+                .requestMatchers(HttpMethod.POST, "/api/consultas").hasAnyRole("MEDICO","ADMINISTRADOR")
               
                 
                 .requestMatchers(HttpMethod.GET, "/api/consultas/**").authenticated()

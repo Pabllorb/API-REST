@@ -41,10 +41,25 @@ public class ConsultaController {
     @PatchMapping("/{id}/status/{status}")
     public ResponseEntity<Consulta> atualizarStatus(
             @PathVariable Long id,
-            @PathVariable Consulta.StatusConsulta status
+            @PathVariable Consulta.StatusConsulta status 
     ) {
         Consulta consulta = consultaService.atualizarStatus(id, status);
         return ResponseEntity.ok(consulta);
+    }
+    
+    @PutMapping("/{id}/observacoes")
+    public ResponseEntity<Consulta> atualizarObservacoes(
+            @PathVariable Long id,
+            @RequestBody String observacoes) {
+
+        Consulta consultaAtualizada = consultaService.atualizarObservacoes(id, observacoes);
+        return ResponseEntity.ok(consultaAtualizada);
+    }
+    
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarConsulta(@PathVariable Long id){
+    	consultaService.deletarConsulta(id);
+    	return ResponseEntity.noContent().build();
     }
 
 }

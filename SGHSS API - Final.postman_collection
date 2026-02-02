@@ -44,7 +44,7 @@
       "name": "Usuários",
       "item": [
         {
-          "name": "Criar Usuário (Médico)",
+          "name": "Criar Usuário",
           "request": {
             "method": "POST",
             "header": [
@@ -59,7 +59,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Dr. João\",\n  \"email\": \"medico@teste.com\",\n  \"senha\": \"123456\",\n  \"tipo\": \"MEDICO\"\n}"
+              "raw": "{\n  \"nome\": \"Pablo RU:4623803\",\n  \"cpf\": \"33333333333\",\n  \"endereco\": \"Rua 1\",\n  \"telefone\": \"33333333333\",\n  \"email\": \"pacientePablo@teste.com\",\n  \"senha\": \"paciente123\",\n  \"tipo\": \"PACIENTE\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/usuarios",
@@ -92,6 +92,38 @@
               "path": [
                 "api",
                 "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Usuário",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pacienteId\": 2,\n  \"medicoId\": 1,\n  \"dataHora\": \"2026-02-01T14:00:00\",\n  \"observacoes\": \"Consulta inicial\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/usuarios/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "2"
               ]
             }
           },
@@ -164,6 +196,11 @@
               {
                 "key": "Authorization",
                 "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
               }
             ],
             "url": {
@@ -177,6 +214,71 @@
                 "1",
                 "status",
                 "CONFIRMADA"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Prontuário (Observações)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "Paciente apresenta quadro de febre e dores abdominais",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/consultas/1/observacoes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "consultas",
+                "1",
+                "observacoes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Consulta",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/consultas/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "consultas",
+                "2"
               ]
             }
           },
@@ -200,7 +302,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"usuarioId\": 3,\r\n  \"dataNascimento\": \"1990-05-15\",\r\n  \"contatoEmergencia\": \"Maria\",\r\n  \"telefoneEmergencia\": \"41999999999\"\r\n}\r\n",
+              "raw": "{\r\n  \"usuarioId\": 9,\r\n  \"dataNascimento\": \"1993-08-28\",\r\n  \"contatoEmergencia\": \"Dani\",\r\n  \"telefoneEmergencia\": \"77777777777\",\r\n  \"tipoSanguineo\": \"A+\",\r\n  \"alergias\": \"Dipirona\",\r\n  \"medicamentos\": \"Não\",\r\n  \"historicoMedico\": \"Não\",\r\n  \"convenioMedico\": \"Não\",\r\n  \"numeroConvenio\": \"Não\",\r\n  \"observacoes\": \"Não\"\r\n}\r\n",
               "options": {
                 "raw": {
                   "language": "json"

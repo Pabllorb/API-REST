@@ -10,6 +10,7 @@ import com.vidaplus.sghss.repository.PacienteRepository;
 import com.vidaplus.sghss.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -60,6 +61,16 @@ public class ConsultaService {
 
         return consultaRepository.save(consulta);
     }
+    
+    public Consulta atualizarObservacoes(Long idConsulta, String observacoes) {
+        Consulta consulta = consultaRepository.findById(idConsulta)
+                .orElseThrow(() -> new RuntimeException("Consulta não encontrada"));
+
+        consulta.setObservacoes(observacoes);
+        consulta.setDataAtualizacao(LocalDateTime.now());
+
+        return consultaRepository.save(consulta);
+    }
 
     public List<Consulta> listarTodas() {
         return consultaRepository.findAll();
@@ -69,4 +80,12 @@ public class ConsultaService {
         return consultaRepository.findById(id)
                 .orElseThrow(() -> new NegocioException("Consulta não encontrada"));
     }
+    
+    public void deletarConsulta(Long id) {
+        Consulta consulta = consultaRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Consulta não encontrada"));
+
+        consultaRepository.delete(consulta);
+    }
+
 }
